@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src file:; media-src file:">
+<title>Holyrics Motion</title>
+<link rel="stylesheet" href="../public/layout.css">
+<link rel="stylesheet" href="../public/style.css">
+<style>
+  html, body, section { width:100%; height:100%; margin:0; overflow:hidden; cursor:none; border-radius:0 }
+  section { aspect-ratio:auto }
+</style>
+<body>
+<section><div id="stage"><div id="column"></div></div></section>
+<select hidden id="effect"><option>column</option><option>space</option><option>tunnel</option><option>none</option></select>
+<script type="module" src="./render.js"></script>
+</body></html>
