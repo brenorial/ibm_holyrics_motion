@@ -1,0 +1,19 @@
+{
+  "name": "holyrics-motion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "live": "node src/server.js --live",
+    "painel": "node desktop/launch.cjs",
+    "check:painel": "node desktop/launch.cjs --check",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}
