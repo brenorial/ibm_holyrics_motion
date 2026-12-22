@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src file:; media-src file:; form-action 'none'">
+<title>Holyrics Motion · Configurações e perfis</title>
+<link rel="stylesheet" href="../public/layout.css">
+<link rel="stylesheet" href="../public/style.css">
+<link rel="stylesheet" href="./editor.css">
+<header>
+  <strong><i aria-hidden="true">ıΙı</i> Holyrics Motion</strong>
+  <div id="tools" role="group" aria-label="Configurações gerais">
+    <button popovertarget="screen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
+      Projeção
+    </button>
+    <button popovertarget="api">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6M7 12l-2 2a4 4 0 0 0 6 6l3-3M17 12l2-2a4 4 0 0 0-6-6l-3 3"/></svg>
+      Conexão
+    </button>
+  </div>
+  <div class="row"><span id="live">Conectando…</span><button id="hide">Ocultar painel</button></div>
+</header>
+<main>
+  <aside>
+    <div class="caption">Perfis visuais</div>
+    <div id="profiles"></div>
+    <button id="create">＋ Novo perfil</button>
+    <div class="row"><button id="copy">Duplicar</button><button id="delete">Excluir</button></div>
+  </aside>
+  <div class="preview">
+    <div class="caption">Prévia <span id="resolution"></span></div>
+    <div id="frame"><section><div id="stage"><div id="column"></div></div></section></div>
+    <div class="transport"><button id="prev" aria-label="Slide anterior">←</button>
+      <span id="position"></span><button id="next" aria-label="Próximo slide">→</button></div>
+    <small>Os controles da prévia só mudam o exemplo.</small>
+  </div>
+  <div class="settings">
+    <div id="tabs">
+      <button data-tab="visual" aria-pressed="true">Visual</button>
+      <button data-tab="motion">Movimento</button>
+    </div>
+    <div class="scroll">
+    <form autocomplete="off">
+      <div id="visual">
+        <label>Nome do perfil<input id="profileName" maxlength="48"></label>
+        <h2>Letra</h2>
+        <label>Fonte<select id="font"></select></label>
+        <div class="pair">
+          <label>Peso<select id="weight"><option value="400">Normal</option><option value="500">Médio</option><option value="600">Seminegrito</option><option value="700">Negrito</option><option value="800">Extranegrito</option><option value="900">Preto</option></select></label>
+          <label>Cor da letra<input type="color" id="color"></label>
+        </div>
+        <div id="sizeOptions"></div>
+        <label>Alinhamento<select id="align"><option value="left">Esquerda</option><option value="center">Centro</option><option value="right">Direita</option></select></label>
+        <h2>Fundo</h2>
+        <label>Tipo<select id="background"><option value="original">Aurora · original</option><option value="solid">Cor sólida</option><option value="gradient">Gradiente</option><option value="image">Imagem local</option><option value="video">Vídeo em loop · sem áudio</option></select></label>
+        <div class="pair">
+          <label hidden>Cor inicial<input type="color" id="first"></label>
+          <label hidden>Cor final<input type="color" id="second"></label>
+        </div>
+        <div id="files" hidden>
+          <button id="choose" type="button">Escolher arquivo…</button><small id="file"></small>
+          <div id="shadeOptions"></div>
+        </div>
+      </div>
+      <div id="motion" hidden>
+        <h2>Transição de slides</h2>
+        <label>Animação<select id="effect"><option value="column">Coluna</option><option value="space">Espaço 3D</option><option value="tunnel">Túnel 3D</option><option value="none">Sem animação</option></select></label>
+        <div id="speedOptions"></div>
+        <h2>Slides anteriores</h2><div id="previousOptions"></div>
+        <h2>Próximos slides</h2><div id="futureOptions"></div>
+        <small>Use as setas da prévia para testar a transição. O slide atual fica sempre em destaque.</small>
+      </div>
+    </form>
+    </div>
+  </div>
+</main>
+<div id="screen" class="tool-panel" popover aria-label="Projeção">
+      <button class="dismiss" popovertarget="screen" popovertargetaction="hide" aria-label="Fechar projeção">×</button>
+      <h2>Saída de apresentação</h2>
+      <label>Monitor<select id="monitor"></select></label>
+      <p>A tela principal é reservada ao operador. Trocar o monitor desativa a projeção.</p>
+      <button id="activate">Ativar projeção</button>
+      <h2>Teste de tela</h2>
+      <p>Com a projeção desativada, exiba um exemplo por cinco segundos usando o visual já aplicado.</p>
+      <button id="pattern">Testar no painel por 5 s</button>
+      <small>Use apenas durante o ensaio. O teste cobre a saída do Holyrics.</small>
+    </div>
+<div id="api" class="tool-panel" popover aria-label="Conexão">
+      <button class="dismiss" popovertarget="api" popovertargetaction="hide" aria-label="Fechar conexão">×</button>
+      <h2>Holyrics · API Server</h2>
+      <p id="connectionMode"></p>
+      <div class="pair"><label>Endereço local<input value="127.0.0.1" readonly></label>
+        <label>Porta<input type="number" id="port" min="1" max="65535"></label></div>
+      <label>Token de leitura<input id="token" type="password" autocomplete="off" placeholder="Token do Holyrics"></label>
+      <label class="row"><input id="follow" type="checkbox">Acompanhar o tema de cada slide</label>
+      <small>Opcional na conexão direta. Requer GetThemes e pode substituir cores, fonte e alinhamento do perfil.</small>
+      <div class="row"><button id="test">Testar</button><button id="connect">Salvar conexão direta</button></div>
+      <p>A conexão direta usa a proteção de credenciais do Windows. O token salvo só vale para a porta configurada.</p>
+      <button id="bridge" hidden>Esquecer token e usar servidor local</button>
+      <h2>Tema do slide atual</h2>
+      <p>Com uma música aberta, importe o estilo para a prévia. Requer autorização para GetThemes. Imagens e vídeos locais serão mantidos se o fundo do tema for uma mídia.</p>
+      <button id="import">Importar na prévia</button>
+      <p id="apiResult" role="status"></p>
+    </div>
+<footer><button id="reset">Restaurar padrão</button><span role="status" id="status"></span><button id="save" disabled>Salvar perfis e aplicar</button></footer>
+<dialog id="confirm"><h2 id="question"></h2><p id="details"></p>
+<form method="dialog" class="row"><button value="cancel">Cancelar</button><button value="ok" id="accept">Confirmar</button></form></dialog>
+<script type="module" src="./editor.js"></script>
+</html>
