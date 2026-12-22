@@ -1,0 +1,55 @@
+/* Adapted from propresenter-lyrics, Josh Nassar (MIT). See third-party/. */
+  #stage {
+    position: fixed; inset: 0; overflow: hidden;
+    transition: opacity 600ms ease;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 var(--mask-top, 25%), #000 92%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 var(--mask-top, 25%), #000 92%, transparent 100%);
+  }
+  #stage.cleared { opacity: 0; }
+
+  #column {
+    position: absolute; left: 0; right: 0; top: 0;
+    padding: 0 var(--pad-x);
+    box-sizing: border-box;
+    will-change: transform;
+    transition: opacity 260ms ease;
+  }
+  #column.swapping { opacity: 0; }
+  #column.animate { transition: transform var(--scroll-ms) var(--easing), opacity 260ms ease; }
+
+  .line {
+    max-width: var(--max-w);
+    margin: 0 0 var(--gap) 0;
+    font-family: var(--font); font-weight: var(--weight); font-size: var(--size);
+    line-height: var(--lh); letter-spacing: var(--ls); text-transform: var(--tt);
+    text-align: var(--align);
+    color: var(--inactive);
+    text-shadow: var(--shadow);
+    white-space: pre-line;
+    transform-origin: var(--origin) center;
+    transition: opacity var(--scroll-ms) var(--easing), filter var(--scroll-ms) var(--easing),
+                transform var(--scroll-ms) var(--easing), color var(--scroll-ms) var(--easing);
+  }
+  .line.spacer { height: var(--blank-h, 2em); }   /* a blank slide kept as empty space */
+  .line.above { color: var(--above); }
+  .line.below { color: var(--below); }
+  .line.active { color: var(--active); }
+  body.align-right .line { margin-left: auto; }
+
+  /* ---- Style: 3D space. Lines sit along a path in depth; the camera (the column) glides between them. */
+  body.is-3d #stage {
+    perspective: var(--persp, 1200px);
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 55%, transparent 100%);
+            mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 55%, transparent 100%);
+  }
+  body.is-3d #column {
+    left: 50%; top: calc(var(--anchor, 0.5) * 100%); right: auto; width: 0; height: 0; padding: 0;
+    transform-style: preserve-3d;
+  }
+  body.is-3d #column.animate { transition: transform var(--scroll-ms) var(--easing), opacity 260ms ease; }
+  body.is-3d .line {
+    position: absolute; left: 0; top: 0; margin: 0;
+    width: max-content; max-width: var(--max-w);
+    transform-origin: 50% 50%;
+    backface-visibility: hidden;
+  }

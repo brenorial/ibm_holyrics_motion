@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holyrics Motion • Prévia</title>
+<link rel="stylesheet" href="/layout.css">
+<link rel="stylesheet" href="/style.css">
+<header><strong><i aria-hidden="true">ıΙı</i> Holyrics Motion</strong><span id="mode">Conectando…</span></header>
+<main>
+  <section aria-label="Prévia da letra">
+    <div id="stage"><div id="column"></div></div>
+    <p id="empty" role="status">Aguardando apresentação</p>
+  </section>
+  <footer>
+    <div><b id="song">Prévia local</b><small id="position"></small></div>
+    <label>Movimento <select id="effect"><option value="column">Coluna</option><option value="space">Espaço 3D</option><option value="tunnel">Túnel 3D</option></select></label>
+  </footer>
+  <nav hidden>
+    <button data-action="prev">← Anterior</button><button data-action="next">Próximo →</button>
+    <button data-action="switch">Trocar música</button><button data-action="resume">Retomar</button>
+    <button data-action="verse">Versículo</button><button data-action="video">Vídeo</button>
+    <button data-action="black">Tela preta</button><button data-action="offline">Desconectar</button>
+    <button data-action="end">Encerrar</button>
+  </nav>
+</main>
+<script type="module" src="/app.js"></script>
+</html>
